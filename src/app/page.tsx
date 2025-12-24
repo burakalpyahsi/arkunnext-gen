@@ -8,23 +8,26 @@ import { Contact } from '@/components/sections/Contact';
 
 // Context & Overlay
 import { DeepDiveProvider } from '@/context/DeepDiveContext';
+import { SelectionProvider } from '@/context/SelectionContext';
 import { DeepDiveDrawer } from '@/components/ui/DeepDiveDrawer';
 
 export default function Home() {
   return (
     <DeepDiveProvider>
-      <div className="flex flex-col">
-        <DeepDiveDrawer /> {/* Global Overlay */}
+      <SelectionProvider>
+        <div className="flex flex-col">
+          <DeepDiveDrawer /> {/* Global Overlay */}
 
-        <HeroComparison />
-        <ValueEvidenceStrip />
-        <CoreDefenseGrid />
+          <HeroComparison />
+          <ValueEvidenceStrip />
+          <CoreDefenseGrid />
 
-        <Features />
-        <Modules />
-        <Pricing />
-        <Contact />
-      </div>
+          <Features />
+          <Modules />
+          <Pricing />
+          <Contact />
+        </div>
+      </SelectionProvider>
     </DeepDiveProvider>
   );
 }

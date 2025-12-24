@@ -218,7 +218,7 @@ export function HeroComparison() {
                             ARKUN
                         </h1>
                         <p className="text-xl md:text-2xl text-teal-400 font-light tracking-widest uppercase mt-4">
-                            Visioning the Future of Defense
+                            PREDICT RISKS PREVENT ERRORS ENSURE COMPLIANCE
                         </p>
                     </motion.div>
 
@@ -230,7 +230,7 @@ export function HeroComparison() {
                     >
                         <Link href="/dashboards">
                             <Button size="lg" className="bg-teal-400 text-teal-900 hover:bg-teal-300 shadow-[0_0_20px_rgba(29,228,222,0.4)]">
-                                CHECK DEMO
+                                DASHBOARDS
                             </Button>
                         </Link>
                     </motion.div>

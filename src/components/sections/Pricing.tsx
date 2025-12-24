@@ -5,10 +5,13 @@ import { Check, ShieldAlert } from 'lucide-react';
 import { Section } from '@/components/ui/Section';
 import { Button } from '@/components/ui/Button';
 import { useLanguage } from '@/context/LanguageContext';
+import { useSelection } from '@/context/SelectionContext';
 import { translations, TranslationTree } from '@/lib/translations';
+import Link from 'next/link';
 
 export function Pricing() {
     const { locale } = useLanguage();
+    const { setSelectedPlan } = useSelection();
 
     // Get the current locale's pricing data directly with proper typing
     const pricingData = translations[locale as keyof typeof translations].pricing;
@@ -87,15 +90,18 @@ export function Pricing() {
                                     ))}
                                 </ul>
 
-                                <Button
-                                    variant={plan.highlight ? 'default' : 'outline'}
-                                    className={`w-full h-12 text-base font-semibold ${plan.highlight
-                                        ? 'bg-accent text-teal-900 hover:bg-accent/90'
-                                        : 'border-teal-600 text-white hover:border-white/20 hover:text-white'
-                                        }`}
-                                >
-                                    {isCustomPrice ? pricingData.cta.contact : pricingData.cta.start}
-                                </Button>
+                                <Link href="#contact" className="w-full">
+                                    <Button
+                                        variant={plan.highlight ? 'default' : 'outline'}
+                                        onClick={() => setSelectedPlan(plan.name)}
+                                        className={`w-full h-12 text-base font-semibold ${plan.highlight
+                                            ? 'bg-accent text-teal-900 hover:bg-accent/90'
+                                            : 'border-teal-600 text-white hover:border-white/20 hover:text-white'
+                                            }`}
+                                    >
+                                        {isCustomPrice ? pricingData.cta.contact : pricingData.cta.start}
+                                    </Button>
+                                </Link>
                             </motion.div>
                         );
                     })}

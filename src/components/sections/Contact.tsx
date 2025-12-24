@@ -5,10 +5,12 @@ import { Mail, CheckCircle2, Download, QrCode } from 'lucide-react';
 import { Section } from '@/components/ui/Section';
 import { Button } from '@/components/ui/Button';
 import { useLanguage } from '@/context/LanguageContext';
+import { useSelection } from '@/context/SelectionContext';
 
 export function Contact() {
     const [status, setStatus] = React.useState<'idle' | 'loading' | 'success'>('idle');
     const { t } = useLanguage();
+    const { selectedPlan } = useSelection();
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -20,10 +22,10 @@ export function Contact() {
 
             // Simulate PDF Download after successful submission
             const link = document.createElement('a');
-            link.href = '#'; // In a real app, this would be the file path
+            link.href = '/ARKUN_Technical_Specs.pdf';
             link.setAttribute('download', 'ARKUN_Technical_Specs.pdf');
             document.body.appendChild(link);
-            // link.click(); // Commented out to prevent actual unexpected download behavior in demo
+            link.click();
             document.body.removeChild(link);
 
             alert("ARKUN_Technical_Specs.pdf download started.");
@@ -65,6 +67,30 @@ export function Contact() {
                                 </div>
                             </div>
                         </div>
+
+                        {/* Direct Contact Info */}
+                        <div className="mt-12 p-6 rounded-2xl bg-teal-400/5 border border-teal-400/10 space-y-6">
+                            <h3 className="text-xl font-bold text-white flex items-center gap-2">
+                                <Mail className="text-accent" />
+                                Direct Contact
+                            </h3>
+                            <div className="space-y-4">
+                                <p className="text-teal-200 text-sm">
+                                    For urgent inquiries or technical documentation requests, reach out to our defense engineering team directly.
+                                </p>
+                                <div className="flex flex-col gap-3">
+                                    <a href="mailto:info@arkun.com" className="group flex items-center gap-3 p-3 rounded-lg bg-teal-800/50 border border-teal-700 hover:border-accent transition-all">
+                                        <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-teal-900 transition-colors">
+                                            <Mail size={18} />
+                                        </div>
+                                        <div className="text-left">
+                                            <div className="text-xs text-teal-400 font-bold uppercase tracking-widest leading-none mb-1">Send Email</div>
+                                            <div className="text-white font-medium">info@arkun.com</div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
                     {/* Right Side: Lead Form */}
@@ -88,6 +114,22 @@ export function Contact() {
                             <h3 className="text-xl font-semibold text-white">{t('contact.form.title')}</h3>
                             <span className="text-xs text-accent bg-accent/10 px-2 py-1 rounded">{t('contact.form.mode')}</span>
                         </div>
+
+                        {selectedPlan && (
+                            <motion.div
+                                initial={{ opacity: 0, x: -10 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                className="mb-6 p-4 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-between group"
+                            >
+                                <div>
+                                    <div className="text-[10px] font-bold text-accent uppercase tracking-[0.2em] mb-1">Selected Configuration</div>
+                                    <div className="text-lg font-bold text-white group-hover:text-accent transition-colors">{selectedPlan}</div>
+                                </div>
+                                <div className="w-12 h-12 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center">
+                                    <CheckCircle2 className="text-accent w-6 h-6" />
+                                </div>
+                            </motion.div>
+                        )}
 
                         <form onSubmit={handleSubmit} className="space-y-4">
                             <div className="space-y-2">

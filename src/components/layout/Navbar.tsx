@@ -25,7 +25,6 @@ export function Navbar() {
         { href: '#features', label: t('nav.capabilities') },
         { href: '#modules', label: t('nav.modules') },
         { href: '#pricing', label: t('nav.access') },
-        { href: '/dashboards', label: t('nav.dashboards') },
     ];
 
     const closeMobileMenu = () => setIsMobileMenuOpen(false);
@@ -52,9 +51,11 @@ export function Navbar() {
                         </Link>
                     ))}
                     <LanguageSwitcher />
-                    <Button variant="default" size="sm" className="bg-accent text-teal-900 hover:bg-teal-400 font-bold border border-transparent hover:shadow-[0_0_20px_rgba(29,228,222,0.4)]">
-                        {t('nav.requestDemo')}
-                    </Button>
+                    <Link href="https://arkun-qms.vercel.app/" target="_blank" rel="noopener noreferrer">
+                        <Button variant="default" size="sm" className="bg-accent text-teal-900 hover:bg-teal-400 font-bold border border-transparent hover:shadow-[0_0_20px_rgba(29,228,222,0.4)]">
+                            {t('nav.requestDemo')}
+                        </Button>
+                    </Link>
                 </div>
 
                 {/* Mobile Controls */}
@@ -85,13 +86,14 @@ export function Navbar() {
                             </Link>
                         ))}
                         <div className="pt-3 mt-2 border-t border-teal-700">
-                            <Button
-                                variant="default"
-                                className="w-full bg-accent text-teal-900 hover:bg-teal-400 font-bold h-12"
-                                onClick={closeMobileMenu}
-                            >
-                                {t('nav.requestDemo')}
-                            </Button>
+                            <Link href="https://arkun-qms.vercel.app/" target="_blank" rel="noopener noreferrer" onClick={closeMobileMenu}>
+                                <Button
+                                    variant="default"
+                                    className="w-full bg-accent text-teal-900 hover:bg-teal-400 font-bold h-12"
+                                >
+                                    {t('nav.requestDemo')}
+                                </Button>
+                            </Link>
                         </div>
                     </div>
                 </div>
